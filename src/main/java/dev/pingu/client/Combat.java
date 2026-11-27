@@ -19,17 +19,25 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * Combat helpers, written from scratch. They only run in a private singleplayer world: never on a
- * multiplayer server and never once the world has been opened to LAN.
+ * Combat helpers, written from scratch. By default they only run in a private singleplayer world;
+ * "Allow Multiplayer" in Settings opts in for servers that permit cheating.
  */
 public final class Combat {
 	private static int clickTimer, totemTimer;
 
 	private Combat() {}
 
-	/** True only in a private singleplayer world. */
+	/**
+	 * True in a private singleplayer world. On multiplayer it stays off unless you switch on
+	 * Settings > Allow Multiplayer, meant only for servers where cheating is allowed (e.g. your own HvH server).
+	 */
 	public static boolean allowed(Minecraft mc) {
-		if (Config.ejected || !mc.hasSingleplayerServer()) return false;
+		if (Config.ejected) return false;
+		if (mc.level == null) return false;
+		if (Modules.isOn("Allow Multiplayer")) {
+			return true;
+		}
+		if (!mc.hasSingleplayerServer()) return false;
 		IntegratedServer s = mc.getSingleplayerServer();
 		return s != null && !s.isPublished();
 	}
