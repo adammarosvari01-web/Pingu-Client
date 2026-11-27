@@ -14,7 +14,7 @@ Needs: Fabric Loader + **Fabric API**, Java 21.
 - Right-click a toggle for its settings popup
 - Settings > Eject turns everything off until the game is restarted (the mod stays in the mod list)
 
-The Combat tab only lists module names as toggles. They are UI only and do nothing.
+In the Combat tab, Aim Assist, Trigger Bot, AutoClicker, Auto Totem and Hit Boxes are real (written from scratch) and only run in a private singleplayer world: never on multiplayer servers or after opening to LAN. The other Combat entries are UI only.
 
 ## Build
 ```

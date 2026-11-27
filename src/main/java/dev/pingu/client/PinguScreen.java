@@ -577,11 +577,19 @@ public final class PinguScreen extends Screen {
 
 	private void closePopup() { popOpen = false; binding = false; dragSlider = -1; }
 
-	private boolean visualsPopup() { return popMod != null && Modules.tabOf(popMod) == Tab.VISUALS; }
+	private String[] sliderNames() {
+		Modules.Slider[] d = Modules.sliders(popMod);
+		String[] n = new String[d.length];
+		for (int i = 0; i < d.length; i++) n[i] = d[i].name();
+		return n;
+	}
 
-	private String[] sliderNames() { return visualsPopup() ? new String[] { "Intensity" } : new String[] { "Range", "Delay" }; }
-
-	private float[] sliderMax() { return visualsPopup() ? new float[] { 10f } : new float[] { 6f, 20f }; }
+	private float[] sliderMax() {
+		Modules.Slider[] d = Modules.sliders(popMod);
+		float[] m = new float[d.length];
+		for (int i = 0; i < d.length; i++) m[i] = d[i].max();
+		return m;
+	}
 
 	private float popH() { return 64 + 22 * sliderNames().length; }
 
@@ -615,9 +623,7 @@ public final class PinguScreen extends Screen {
 
 	private static final float SL_X = 74, SL_W = 62;
 
-	private float sliderDefault(int i) { return sliderMax()[i] * 0.5f; }
-
-	private float sliderVal(int i) { return Modules.SLIDERS.getOrDefault(popMod + ":" + i, sliderDefault(i)); }
+	private float sliderVal(int i) { return Modules.slider(popMod, i); }
 
 	private float sliderY(int i) { return 74 + i * 22; }
 

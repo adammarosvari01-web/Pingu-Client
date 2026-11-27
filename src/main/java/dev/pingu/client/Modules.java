@@ -78,6 +78,24 @@ final class Modules {
 	static final Map<String, String> BINDS = new HashMap<>();
 	static final Map<String, Float> SLIDERS = new HashMap<>();
 
+	record Slider(String name, float max, float def) {}
+
+	private static final Map<String, Slider[]> SLIDER_DEFS = Map.of(
+		"Aim Assist", new Slider[] { new Slider("Range", 6f, 4f), new Slider("Smooth", 20f, 8f) },
+		"AutoClicker", new Slider[] { new Slider("CPS", 20f, 10f) },
+		"Auto Totem", new Slider[] { new Slider("Delay", 10f, 1f) },
+		"Hit Boxes", new Slider[] { new Slider("Size", 1f, 0.3f) });
+
+	static Slider[] sliders(String module) {
+		if (tabOf(module) == Tab.VISUALS) return new Slider[] { new Slider("Intensity", 10f, 5f) };
+		Slider[] d = SLIDER_DEFS.get(module);
+		return d != null ? d : new Slider[] { new Slider("Range", 6f, 3f), new Slider("Delay", 20f, 10f) };
+	}
+
+	static float slider(String module, int i) {
+		return SLIDERS.getOrDefault(module + ":" + i, sliders(module)[i].def());
+	}
+
 	static boolean isOn(String name) { return ENABLED.getOrDefault(name, DEFAULT_ON.contains(name)); }
 
 	static Tab tabOf(String itemName) {

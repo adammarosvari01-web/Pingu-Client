@@ -34,7 +34,7 @@ public final class Festive {
 	static boolean on(String name) { return !Config.ejected && Modules.isOn(name); }
 
 	/** Slider 0..10, default 5, as a multiplier 0..2. */
-	static float intensity(String name) { return Modules.SLIDERS.getOrDefault(name + ":0", 5f) / 5f; }
+	static float intensity(String name) { return Modules.slider(name, 0) / 5f; }
 
 	// ------------------------------------------------------------ sky / fog
 

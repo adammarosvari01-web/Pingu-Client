@@ -31,6 +31,7 @@ public class PinguClient implements ClientModInitializer {
 	private static void tick(Minecraft mc) {
 		if (mc.getWindow() == null) return;
 		Festive.tick(mc);
+		Combat.tick(mc);
 		if (Config.ejected) return;
 
 		// polling works in-world, in multiplayer and over every screen
