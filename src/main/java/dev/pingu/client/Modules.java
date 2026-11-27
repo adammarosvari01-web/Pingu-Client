@@ -55,7 +55,6 @@ final class Modules {
 			v("Menu Snow", "Falling snow inside the menu"),
 			v("Santa Hats", "Penguins wear Santa hats"),
 			v("Penguin Parade", "Penguins walk along the bottom"),
-			v("Allow Multiplayer", "Combat on servers that allow cheats"),
 			new Item("Menu Key", Kind.KEY, false, "Click, then press a key"),
 			a("Eject", "Turn off Pingu Client until restart")));
 		LISTS.put(Tab.CONFIGS, List.of(

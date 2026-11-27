@@ -20,23 +20,23 @@ import java.util.List;
 
 /**
  * Combat helpers, written from scratch. By default they only run in a private singleplayer world;
- * "Allow Multiplayer" in Settings opts in for servers that permit cheating.
+ * confirming the HvH warning on the Multiplayer screen opts in for servers that permit cheating.
  */
 public final class Combat {
 	private static int clickTimer, totemTimer;
 
 	private Combat() {}
 
+	/** Set when you confirm the HvH warning shown when the Multiplayer screen opens (once per game launch). */
+	static boolean mpAck = false;
+
 	/**
-	 * True in a private singleplayer world. On multiplayer it stays off unless you switch on
-	 * Settings > Allow Multiplayer, meant only for servers where cheating is allowed (e.g. your own HvH server).
+	 * True in a private singleplayer world. On multiplayer it stays off until you confirm the HvH
+	 * warning that appears when you open the Multiplayer screen.
 	 */
 	public static boolean allowed(Minecraft mc) {
-		if (Config.ejected) return false;
-		if (mc.level == null) return false;
-		if (Modules.isOn("Allow Multiplayer")) {
-			return true;
-		}
+		if (Config.ejected || mc.level == null) return false;
+		if (mpAck) return true;
 		if (!mc.hasSingleplayerServer()) return false;
 		IntegratedServer s = mc.getSingleplayerServer();
 		return s != null && !s.isPublished();

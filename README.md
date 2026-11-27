@@ -1,6 +1,6 @@
 # Pingu Client
 
-> **HvH / cheat-allowed servers only.** The combat modules are for singleplayer and for servers where cheating is explicitly allowed (e.g. HvH servers). They are off on multiplayer until you enable **Settings > Allow Multiplayer**. Do not use them on servers that forbid cheats.
+> **HvH / cheat-allowed servers only.** The combat modules are for singleplayer and for servers where cheating is explicitly allowed (e.g. HvH servers). On multiplayer they stay off until you click "I understand, enable combat" on the HvH warning that appears when you open the Multiplayer screen. Do not use them on servers that forbid cheats.
 
 A black and white penguin themed click GUI for Minecraft **1.21.11** (Fabric), with Christmas visuals.
 Press **Right Shift** in a world, on a server, or over any menu.
@@ -16,7 +16,7 @@ Needs: Fabric Loader + **Fabric API**, Java 21.
 - Right-click a toggle for its settings popup
 - Settings > Eject turns everything off until the game is restarted (the mod stays in the mod list)
 
-In the Combat tab, Aim Assist, Trigger Bot, AutoClicker, Auto Totem and Hit Boxes are real (written from scratch) and only run in a private singleplayer world by default. Settings > Allow Multiplayer enables them on servers that allow cheating (for example your own HvH server). The other Combat entries are UI only.
+In the Combat tab, Aim Assist, Trigger Bot, AutoClicker, Auto Totem and Hit Boxes are real (written from scratch) and only run in a private singleplayer world by default. The HvH warning on the Multiplayer screen enables them on servers that allow cheating (for example your own HvH server). The other Combat entries are UI only.
 
 ## Build
 ```
