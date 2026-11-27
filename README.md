@@ -1,5 +1,7 @@
 # Pingu Client
 
+> **HvH / cheat-allowed servers only.** The combat modules are for singleplayer and for servers where cheating is explicitly allowed (e.g. HvH servers). They are off on multiplayer until you enable **Settings > Allow Multiplayer**. Do not use them on servers that forbid cheats.
+
 A black and white penguin themed click GUI for Minecraft **1.21.11** (Fabric), with Christmas visuals.
 Press **Right Shift** in a world, on a server, or over any menu.
 
