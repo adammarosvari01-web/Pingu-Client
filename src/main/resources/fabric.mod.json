@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "pinguclient",
+	"version": "${version}",
+	"name": "Pingu Client",
+	"description": "Pingu Client: a black and white penguin themed click GUI with Christmas visuals.",
+	"authors": ["Adam"],
+	"license": "MIT",
+	"environment": "client",
+	"mixins": ["pinguclient.mixins.json"],
+	"entrypoints": { "client": ["dev.pingu.client.PinguClient"] },
+	"depends": {
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,9 @@
+.gradle/
+build/
+run/
+.idea/
+*.class
+scripts/source/
+src/main/resources/assets/pinguclient/textures/gui/penguin_s.png
+src/main/resources/assets/pinguclient/textures/gui/penguin_m.png
+src/main/resources/assets/pinguclient/textures/gui/penguin_l.png
